@@ -15,7 +15,7 @@ async def hello(ctx):
     await ctx.send(f'Olá! eu sou um bot de reciclagem {bot.user}!')
 
 @bot.command()
-async def ajuda(ctx, qtd_pessoas):
+async def ajuda(ctx, qtd_pessoas: int):
     if qtd_pessoas == 1:
         await ctx.send(f"ok como você vive com {qtd_pessoas} pessoa(s); Você deve produzir algo em torno de 3 KG de lixo por semana, " \
         "por isso é bom procurar levar o lixo ao centro de reciclagem a cada 5 ou 4 dias")
