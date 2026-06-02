@@ -1,0 +1,26 @@
+import discord
+from discord.ext import commands
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='$', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'Estamos logados como {bot.user}')
+
+@bot.command()
+async def hello(ctx):
+    await ctx.send(f'Olá! eu sou um bot de reciclagem {bot.user}!')
+
+@bot.command()
+async def ajuda(ctx, qtd_pessoas):
+    if qtd_pessoas == 1:
+        await ctx.send(f"ok como você vive com {qtd_pessoas} pessoa(s); Você deve produzir algo em torno de 3 KG de lixo por semana, " \
+        "por isso é bom procurar levar o lixo ao centro de reciclagem a cada 5 ou 4 dias")
+    else:
+        await ctx.send(f"ok como você vive com {qtd_pessoas} pessoa(s); Você deve produzir algo em torno de 5 KG de lixo por semana, " \
+        "por isso é bom procurar levar o lixo ao centro de reciclagem a cada 3 ou 2 dias")
+
+bot.run("")
